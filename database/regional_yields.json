@@ -1,0 +1,40 @@
+{
+  "yields": {
+    "Suphan Buri": {
+      "rice": 720.0,
+      "sugarcane": 12500.0,
+      "cassava": 3500.0,
+      "maize": 850.0
+    },
+    "Sing Buri": {
+      "rice": 680.0,
+      "sugarcane": 12000.0,
+      "cassava": 3200.0,
+      "maize": 800.0
+    },
+    "Nakhon Ratchasima": {
+      "rice": 420.0,
+      "sugarcane": 9500.0,
+      "cassava": 3800.0,
+      "maize": 920.0
+    },
+    "Khon Kaen": {
+      "rice": 380.0,
+      "sugarcane": 9000.0,
+      "cassava": 3600.0,
+      "maize": 880.0
+    },
+    "Chiang Mai": {
+      "rice": 620.0,
+      "sugarcane": 11000.0,
+      "cassava": 3000.0,
+      "maize": 980.0
+    },
+    "Surat Thani": {
+      "rice": 520.0,
+      "sugarcane": 10500.0,
+      "cassava": 3400.0,
+      "maize": 750.0
+    }
+  }
+}

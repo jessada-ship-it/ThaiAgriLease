@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThaiAgriLease - ระบบตรวจสอบสัญญาเช่าที่นาอัจฉริยะ</title>
+    <!-- Google Fonts: Sarabun & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <header class="app-header">
+        <div class="logo-container">
+            <div class="logo-icon-wrapper">
+                <i class="fa-solid fa-leaf logo-icon"></i>
+            </div>
+            <div class="logo-text">
+                <h1>ThaiAgriLease</h1>
+                <p>ระบบตรวจสอบสัญญาเช่าที่นาตาม พ.ร.บ. การเช่าที่ดินเพื่อเกษตรกรรม พ.ศ. 2524</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="header-status">
+                <span class="status-pill active-status" id="statusPill"><i class="fa-solid fa-shield-halved"></i> ระบบปัญญาประดิษฐ์พร้อมใช้งาน</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Left Side: Control Panel & Input -->
+        <section class="left-panel">
+            <div class="glass-card panel-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-file-contract icon-accent"></i> 1. อัปโหลดหรือระบุสัญญาเช่า</h2>
+                    <p class="subtitle">ระบบจะซ่อนข้อมูลส่วนบุคคลอัตโนมัติเพื่อความเป็นส่วนตัวและความปลอดภัย</p>
+                </div>
+                
+                <!-- Drag and Drop Area -->
+                <div class="drop-zone" id="dropZone">
+                    <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                    <p class="drop-text-primary">ลากไฟล์สัญญาเช่ามาวางที่นี่</p>
+                    <p class="drop-text-secondary">หรือคลิกเพื่อเลือกไฟล์จากคอมพิวเตอร์ (รองรับไฟล์ PDF และรูปภาพสัญญา)</p>
+                    <input type="file" id="fileInput" accept=".txt,.md,.pdf,image/*" hidden>
+                </div>
+
+                <!-- Upload Error Status Banner -->
+                <div class="error-banner hidden" id="uploadErrorBanner">
+                    <i class="fa-solid fa-circle-exclamation error-banner-icon"></i>
+                    <div class="error-banner-content">
+                        <strong id="uploadErrorTitle">เกิดข้อผิดพลาดในการอ่านไฟล์</strong>
+                        <p id="uploadErrorMessage"></p>
+                    </div>
+                </div>
+
+                <div class="divider"><span>หรือพิมพ์ข้อความสัญญา</span></div>
+
+                <div class="form-group">
+                    <label for="contractText"><i class="fa-solid fa-paragraph"></i> เนื้อหาสัญญาเช่าที่นา:</label>
+                    <textarea id="contractText" placeholder="วางข้อความในสัญญาเช่าที่นี่เพื่อวิเคราะห์กฎหมาย..." rows="8"></textarea>
+                    <div class="text-actions">
+                        <button type="button" class="btn-text-action" id="btnLoadViolating"><i class="fa-solid fa-triangle-exclamation"></i> ตัวอย่างสัญญาที่ไม่เป็นธรรม</button>
+                        <button type="button" class="btn-text-action" id="btnLoadCompliant"><i class="fa-solid fa-circle-check"></i> ตัวอย่างสัญญาที่ถูกต้อง</button>
+                    </div>
+                </div>
+
+                <!-- Disaster Assessment (Section 43) -->
+                <div class="disaster-section-header">
+                    <h3><i class="fa-solid fa-cloud-showers-water icon-accent"></i> 2. การประเมินภัยพิบัติทางธรรมชาติ (มาตรา 43) - ไม่บังคับ</h3>
+                    <p class="subtitle">คำนวณส่วนลดค่าเช่าอัตโนมัติเมื่อผลผลิตเสียหายจากน้ำท่วมหรือภัยแล้ง</p>
+                </div>
+
+                <div class="grid-2-col">
+                    <div class="form-group">
+                        <label for="province"><i class="fa-solid fa-location-dot"></i> จังหวัดที่ตั้งนา:</label>
+                        <select id="province">
+                            <option value="">-- เลือกจังหวัด --</option>
+                            <option value="Suphan Buri">สุพรรณบุรี</option>
+                            <option value="Sing Buri">สิงห์บุรี</option>
+                            <option value="Nakhon Ratchasima">นครราชสีมา</option>
+                            <option value="Khon Kaen">ขอนแก่น</option>
+                            <option value="Chiang Mai">เชียงใหม่</option>
+                            <option value="Surat Thani">สุราษฎร์ธานี</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="crop"><i class="fa-solid fa-wheat-awn"></i> ชนิดพืชที่ปลูก:</label>
+                        <select id="crop">
+                            <option value="">-- เลือกประเภทพืช --</option>
+                            <option value="rice">ข้าว</option>
+                            <option value="sugarcane">อ้อย</option>
+                            <option value="cassava">มันสำปะหลัง</option>
+                            <option value="maize">ข้าวโพดเลี้ยงสัตว์</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-2-col">
+                    <div class="form-group">
+                        <label for="actualYield"><i class="fa-solid fa-weight-hanging"></i> ผลผลิตที่ได้จริง (กก./ไร่):</label>
+                        <input type="number" id="actualYield" placeholder="ตัวอย่าง: 250" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="standardRent"><i class="fa-solid fa-money-bill-wave"></i> ค่าเช่าปกติต่อปี (บาท):</label>
+                        <input type="number" id="standardRent" placeholder="ตัวอย่าง: 5000" min="0">
+                    </div>
+                </div>
+
+                <button type="button" class="btn-primary" id="btnAudit">
+                    <span id="btnText"><i class="fa-solid fa-wand-magic-sparkles"></i> เริ่มทำการตรวจสอบสัญญาด้วย AI</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Right Side: Results Display -->
+        <section class="right-panel">
+            <div class="glass-card result-card empty-state" id="resultCard">
+                <!-- Empty State -->
+                <div class="empty-message" id="emptyMessage">
+                    <div class="empty-icon-wrapper">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <h3>พร้อมสำหรับการตรวจสอบ</h3>
+                    <p>อัปโหลดสัญญาเช่าในรูปแบบ PDF/รูปภาพ หรือพิมพ์ข้อความทางด้านซ้าย เพื่อรับรายงานการประเมินความถูกต้องตาม พ.ร.บ. การเช่าที่ดินเพื่อเกษตรกรรม พ.ศ. 2524</p>
+                </div>
+
+                <!-- Loader State -->
+                <div class="loader-container hidden" id="loaderContainer">
+                    <div class="pulse-ring">
+                        <i class="fa-solid fa-leaf pulse-icon"></i>
+                    </div>
+                    <h3>กำลังวิเคราะห์ข้อมูล...</h3>
+                    <p id="loaderStatus">ระบบปัญญาประดิษฐ์กำลังตรวจสอบข้อกฎหมายและคำนวณสิทธิ์ให้คุณ...</p>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Results Output -->
+                <div class="results-output hidden" id="resultsOutput">
+                    <div class="results-header">
+                        <div class="report-title-group">
+                            <span class="report-badge"><i class="fa-solid fa-clipboard-check"></i> รายงานการตรวจสอบ</span>
+                            <h2>ผลการตรวจสอบสัญญาเช่าที่นา</h2>
+                        </div>
+                        <button type="button" class="btn-secondary" id="btnPrint"><i class="fa-solid fa-print"></i> พิมพ์รายงาน</button>
+                    </div>
+
+                    <!-- Rendered Markdown Report Container -->
+                    <div class="report-content" id="reportContent">
+                        <!-- Content gets dynamically injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>© 2026 โครงการ ThaiAgriLease - ระบบปัญญาประดิษฐ์เพื่อคุ้มครองเกษตรกรไทย</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
